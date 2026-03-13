@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Тренажёр слепой печати</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="logo">TouchType</div>
+        <div class="header-right">
+          <span class="header-tag">Тренажёр слепой печати</span>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="panel panel-left">
+          <h1>Практика слепой печати</h1>
+          <p class="subtitle">
+            Сфокусируйтесь на тексте, не смотрите на клавиатуру. Приложение покажет
+            скорость, точность и поможет закрепить привычку слепой печати.
+          </p>
+
+          <div class="controls">
+            <div class="control-group">
+              <label for="lessonType">Тип упражнения</label>
+              <select id="lessonType">
+                <option value="home">Домашний ряд</option>
+                <option value="top">Верхний ряд</option>
+                <option value="bottom">Нижний ряд</option>
+                <option value="words">Слова</option>
+                <option value="mixed">Смешанный текст</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label for="lessonLength">Длина упражнения</label>
+              <select id="lessonLength">
+                <option value="30">Короткое (~30 символов)</option>
+                <option value="80" selected>Среднее (~80 символов)</option>
+                <option value="150">Длинное (~150 символов)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label for="keyboardLayout">Раскладка</label>
+              <select id="keyboardLayout">
+                <option value="ru" selected>Русская</option>
+                <option value="en">Английская</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="training-card">
+            <div class="training-header">
+              <span class="status-indicator status-idle" id="statusIndicator">
+                Готово к началу
+              </span>
+              <button id="restartBtn" class="btn secondary">Новое упражнение</button>
+            </div>
+
+            <div class="text-target" id="textTarget"></div>
+            <div class="text-input-hint">
+              Печатайте прямо с клавиатуры — поле ввода не требуется.
+              <br />
+              Enter / Esc — новое упражнение, Backspace — исправление.
+            </div>
+          </div>
+        </section>
+        <aside class="panel panel-right">
+          <div class="stats-card">
+            <h2>Статистика</h2>
+            <div class="stats-grid">
+              <div class="stat">
+                <span class="stat-label">Скорость</span>
+                <span class="stat-value" id="speedValue">0</span>
+                <span class="stat-unit">зн/мин</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Точность</span>
+                <span class="stat-value" id="accuracyValue">100</span>
+                <span class="stat-unit">%</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Время</span>
+                <span class="stat-value" id="timeValue">0.0</span>
+                <span class="stat-unit">сек</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Ошибки</span>
+                <span class="stat-value" id="errorsValue">0</span>
+                <span class="stat-unit">симв.</span>
+              </div>
+            </div>
+
+            <div class="progress-row">
+              <span class="progress-label">Прогресс</span>
+              <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+              <span class="progress-percent" id="progressPercent">0%</span>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <h2>Настройки</h2>
+            <label class="setting-item">
+              <input type="checkbox" id="soundToggle" checked />
+              <span>Звук при ошибке</span>
+            </label>
+            <label class="setting-item">
+              <input type="checkbox" id="keyboardToggle" checked />
+              <span>Показывать схему клавиатуры</span>
+            </label>
+          </div>
+
+          <div class="keyboard-card">
+            <h2>Схема клавиатуры</h2>
+            <div class="keyboard" id="keyboardDiagram"></div>
+            <p class="keyboard-hint">
+              Текущая клавиша подсвечивается. Старайтесь держать пальцы на
+              домашнем ряду (АСДФ / ФЫВА и т.д.).
+            </p>
+          </div>
+
+          <div class="history-card">
+            <h2>История попыток</h2>
+            <ul class="history-list" id="historyList">
+              <li class="history-empty">
+                Сделайте несколько попыток, чтобы увидеть историю.
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="app-footer">
+        <span>Совет: тренируйтесь по 10–15 минут каждый день, чтобы увидеть прогресс.</span>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
